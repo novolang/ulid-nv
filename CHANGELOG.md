@@ -5,11 +5,15 @@ All notable changes to ulid-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
-## Unreleased
+## 0.1.1 — 2026-11-30
 
 ### Fixed
 
 - `ulidtext.encode_into` leaves the buffer alone for a position whose write would pass the end of the buffer, for a position of any size.
+
+### Changed
+
+- `ulidcvt.to_uuid_text` writes its hex digits with `ascii.hex_digit` and `ulidcvt.of_uuid_text` reads them with `ascii.hex_value` in place of the private `hex_digit` and `hex_value`. No public signature and no answer changed. The package needs novo 0.26.7 or later, whose first `ascii` call links no extra bytes on a device; the device probe image is the same size.
 
 ## 0.1.0 — 2026-10-11
 

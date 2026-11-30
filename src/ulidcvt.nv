@@ -227,30 +227,11 @@ fn to_uuid_text(u: Ulid) -> Str []
             bytes.set_u8(out, w, '-')
             w = w + 1
         let byte = ulid.byte_at(u, i)
-        bytes.set_u8(out, w, hex_digit(byte >> 4))
+        bytes.set_u8(out, w, ascii.hex_digit(byte >> 4, false))
         w = w + 1
-        bytes.set_u8(out, w, hex_digit(byte & 0x0f))
+        bytes.set_u8(out, w, ascii.hex_digit(byte & 0x0f, false))
         w = w + 1
     bytes.to_str(out)
-
-// One lower-case hexadecimal character for a value 0..15.
-fn hex_digit(v: Int) -> Int
-    if v < 10
-        return '0' + v
-    'a' - 10 + v
-
-// The value of a hexadecimal digit's byte code, or `-1` when the byte
-// is not one.  Either case, because these are printed and typed back in
-// both.
-fn hex_value(byte: Int) -> Int
-    if byte >= '0' and byte <= '9'
-        return byte - '0'
-    var b = byte
-    if b >= 'a' and b <= 'f'
-        b = b - 32
-    if b >= 'A' and b <= 'F'
-        return b - 'A' + 10
-    -1
 
 // A ULID from hyphenated or unhyphenated UUID text, either case.
 //
@@ -286,7 +267,7 @@ fn of_uuid_text(text: Str) -> Result<Ulid, uliderr.UlidFault> []
         else
             if byte == '-'
                 return Err(uliderr.UlidBadDigit(i, byte))
-            let v = hex_value(byte)
+            let v = ascii.hex_value(byte)
             if v < 0
                 return Err(uliderr.UlidBadDigit(i, byte))
             if high

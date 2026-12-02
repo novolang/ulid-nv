@@ -87,8 +87,7 @@ pub fn now_ms() -> Int [time]
     // The wall clock and not the monotonic one: a ULID's timestamp is
     // meant to be comparable between machines, and a reading measured
     // from this process's start is not.
-    let z = Zoned.now(Tz.utc())
-    z.unix_secs() * 1000 + z.nanos() / 1000000
+    time.now_ms()
 
 // Eighty fresh random bits, as the top sixteen and the low
 // sixty-four.

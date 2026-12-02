@@ -5,6 +5,12 @@ All notable changes to ulid-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2 — 2026-12-02
+
+### Changed
+
+- `ulidgen.now_ms` is `time.now_ms()`; it built a `Zoned` to take the seconds and the nanoseconds of the same reading. The signature and the clock, the wall clock in whole milliseconds, are the same.
+
 ## 0.1.1 — 2026-11-30
 
 ### Fixed
